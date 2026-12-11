@@ -1,0 +1,2377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <title>Own Bazaar — Online Store</title>
+  <meta name="description" content="Shop directly from your local store with Cash on Delivery and WhatsApp UPI." />
+  <meta name="theme-color" content="#EFECE6" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Source+Code+Pro:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --canvas: #EFECE6;
+      --white: #FFFFFF;
+      --ivory: #F7F5F0;
+      --sand: #E6E2DA;
+      --border: rgba(213, 210, 202, 0.72);
+      --border-strong: #D5D2CA;
+      --obsidian: #141414;
+      --obsidian-hover: #262624;
+      --brand-green: #033625;
+      --brand-lime: #8BE23E;
+      --ink: #1C1C18;
+      --ink-sub: #605E58;
+      --ink-muted: #747878;
+      --danger: #BA1A1A;
+      --danger-soft: #FFDAD6;
+      --danger-text: #93000A;
+      --success: #1A6B42;
+      --success-soft: #E3F2EA;
+      --whatsapp: #1FAF53;
+      --shadow-card: 0 2px 10px rgba(20, 20, 20, 0.04);
+      --shadow-float: 0 12px 32px rgba(20, 20, 20, 0.14);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: var(--canvas);
+      padding-bottom: 108px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .display {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+    }
+
+    .mono { font-family: 'Source Code Pro', monospace; }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 16px 24px;
+    }
+
+    /* Top Header */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 0 14px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--canvas);
+    }
+
+    .brand-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 24px;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-title span { color: var(--obsidian); }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .circle-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+
+    .circle-btn:active { transform: scale(0.95); }
+
+    .cart-badge {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--obsidian);
+      color: var(--white);
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Cards & Surfaces */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-sand {
+      background: var(--sand);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--sand);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .pill-badge.dark {
+      background: var(--obsidian);
+      color: var(--white);
+    }
+
+    .pill-badge.danger {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 13.5px;
+      border-radius: 999px;
+      padding: 12px 20px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: transform 0.14s ease, opacity 0.14s ease, background 0.14s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-obsidian {
+      background: var(--obsidian);
+      color: var(--white);
+    }
+
+    .btn-obsidian:hover { background: var(--obsidian-hover); }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--ink);
+      border: 1.2px solid var(--border-strong);
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: var(--white);
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+    }
+
+    .btn-full { width: 100%; }
+
+    /* Search Pill */
+    .search-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 16px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 16px;
+    }
+
+    .search-pill input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 11px 0;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .search-pill input::placeholder { color: var(--ink-muted); }
+
+    /* Split Hero Card (Exact Warm Minimalist) */
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      min-height: 196px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .hero-left {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .hero-title {
+      font-size: clamp(20px, 5vw, 26px);
+      font-weight: 800;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .hero-sub {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      line-height: 1.4;
+    }
+
+    .hero-right {
+      position: relative;
+      background: var(--brand-green);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      min-height: 196px;
+    }
+
+    .hero-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-mark-stack {
+      text-align: center;
+      padding: 14px;
+      user-select: none;
+    }
+
+    .brand-mark-stack .l1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 26px;
+      line-height: 0.96;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-mark-stack .l2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 25px;
+      line-height: 1.02;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-mark-stack .l2 b { color: var(--brand-lime); }
+
+    .brand-mark-stack .l3 {
+      margin-top: 4px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      color: var(--brand-lime);
+    }
+
+    /* Circular Category Strip */
+    .cat-circles {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 2px 2px 16px;
+      scrollbar-width: none;
+    }
+
+    .cat-circles::-webkit-scrollbar { display: none; }
+
+    .cat-circle-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      width: 64px;
+      flex-shrink: 0;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .cat-circle-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-card);
+      transition: all 0.15s ease;
+    }
+
+    .cat-circle-item.active .cat-circle-icon {
+      background: var(--obsidian);
+      border-color: var(--obsidian);
+      color: var(--white);
+      box-shadow: 0 6px 16px rgba(20, 20, 20, 0.18);
+    }
+
+    .cat-circle-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-sub);
+      max-width: 64px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cat-circle-item.active .cat-circle-label {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    /* Filter Pills */
+    .pill-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .pill-row::-webkit-scrollbar { display: none; }
+
+    .filter-pill {
+      flex-shrink: 0;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-pill.active {
+      background: var(--obsidian);
+      border-color: var(--obsidian);
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    /* Section Header */
+    .section-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 4px 0 12px;
+    }
+
+    .section-row h2 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 4px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      cursor: pointer;
+    }
+
+    /* Product Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (min-width: 620px) {
+      .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    }
+
+    .product-card {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .product-card:active { transform: scale(0.985); }
+
+    .product-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1.06;
+      background: var(--ivory);
+      overflow: hidden;
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-muted);
+    }
+
+    .heart-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--ink-sub);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+    }
+
+    .heart-btn.saved { color: var(--obsidian); }
+
+    .off-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--sand);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .product-info {
+      padding: 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .product-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .product-meta {
+      font-size: 11px;
+      color: var(--ink-sub);
+    }
+
+    .price-line {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .price-now {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .price-mrp {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      text-decoration: line-through;
+    }
+
+    /* Delivery Promo Banner */
+    .promo-card {
+      margin-top: 18px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .promo-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      background: var(--obsidian);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Floating White Pill 5-Tab Bottom Bar (Exact Warm Minimalist) */
+    .bottom-nav-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      padding: 8px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+      pointer-events: none;
+      display: flex;
+      justify-content: center;
+    }
+
+    .bottom-nav {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 540px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px;
+      box-shadow: var(--shadow-float);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      border-radius: 999px;
+      padding: 7px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: var(--ink-sub);
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .nav-tab span {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-tab.active {
+      background: var(--obsidian);
+      color: var(--white);
+    }
+
+    .nav-tab.active span { font-weight: 700; }
+
+    /* Inputs & Forms */
+    .field-group { display: flex; flex-direction: column; gap: 5px; }
+    .field-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      background: var(--ivory);
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .input:focus { border-color: var(--obsidian); }
+
+    /* Order Timeline & OTP */
+    .order-card { padding: 16px; display: flex; flex-direction: column; gap: 11px; }
+
+    .items-strip {
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--ink);
+      line-height: 1.45;
+      white-space: pre-line;
+    }
+
+    .timeline { display: flex; flex-direction: column; gap: 6px; }
+    .timeline-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink-sub);
+    }
+    .timeline-row.done { color: var(--ink); }
+    .timeline-row.current { font-weight: 700; color: var(--ink); }
+
+    .otp-banner {
+      background: var(--sand);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .otp-box {
+      background: var(--white);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-family: 'Source Code Pro', monospace;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--obsidian);
+      letter-spacing: 0.08em;
+    }
+
+    /* Account Settings Rows */
+    .settings-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      background: none;
+      border: none;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .settings-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: var(--ivory);
+      color: var(--obsidian);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .divider { height: 1px; background: var(--border); margin: 0 16px; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 20, 0.44);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    @media (min-width: 600px) { .modal-backdrop { align-items: center; } }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: var(--shadow-float);
+      position: relative;
+      animation: popUp 0.18s ease;
+    }
+
+    @keyframes popUp {
+      from { transform: translateY(14px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--ivory);
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 4;
+    }
+
+    .variant-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .variant-chip {
+      min-width: 44px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1.2px solid var(--border-strong);
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .variant-chip.selected {
+      background: var(--obsidian);
+      border-color: var(--obsidian);
+      color: var(--white);
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--ivory);
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: none;
+      background: var(--white);
+      color: var(--obsidian);
+      font-weight: 800;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .pay-option {
+      border-radius: 16px;
+      padding: 13px;
+      border: 1.2px solid var(--border-strong);
+      background: var(--ivory);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .pay-option.selected-cod {
+      background: var(--sand);
+      border: 1.8px solid var(--obsidian);
+    }
+
+    .pay-option.selected-wa {
+      background: #E8FAEE;
+      border: 1.8px solid var(--whatsapp);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--white);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--obsidian);
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-90px);
+      background: var(--obsidian);
+      color: var(--white);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      box-shadow: var(--shadow-float);
+      z-index: 200;
+      transition: transform 0.22s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    .center-card {
+      text-align: center;
+      padding: 36px 22px;
+      margin: 24px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-circle-lg {
+      width: 68px;
+      height: 68px;
+      border-radius: 999px;
+      background: var(--sand);
+      color: var(--obsidian);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid var(--sand);
+      border-top-color: var(--obsidian);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <div class="container">
+    <header class="top-header">
+      <div id="headerStoreName" class="brand-title">Own Bazaar<span>.</span></div>
+      <div class="top-actions">
+        <button id="langBtn" class="circle-btn" type="button" aria-label="Language" title="Language">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </button>
+        <button id="cartBtn" class="circle-btn hidden" type="button" aria-label="My Cart" title="My Cart">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span id="cartBadge" class="cart-badge hidden">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="appRoot">
+      <div class="card center-card">
+        <div class="spinner"></div>
+        <h3 style="font-size:17px;">Loading Store...</h3>
+        <p style="margin:0;font-size:13px;color:var(--ink-sub);">Connecting securely to live catalog</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Floating White Pill 5-Tab Bottom Navigation (Visible ONLY inside an active store) -->
+  <div id="bottomNavWrap" class="bottom-nav-wrap hidden">
+    <nav class="bottom-nav" aria-label="Store Navigation">
+      <button type="button" class="nav-tab active" data-tab="home">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span data-i18n="home">Home</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="categories">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span data-i18n="categories">Categories</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="wishlist">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span data-i18n="wishlist">Wishlist</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="orders">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span data-i18n="orders">Orders</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="account">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span data-i18n="account">Account</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div id="productModal" class="modal-backdrop">
+    <div class="modal-sheet" id="productModalContent"></div>
+  </div>
+
+  <!-- Cart & Checkout Modal -->
+  <div id="cartModal" class="modal-backdrop">
+    <div class="modal-sheet" id="cartModalContent"></div>
+  </div>
+
+  <!-- Language Modal -->
+  <div id="langModal" class="modal-backdrop">
+    <div class="modal-sheet" id="langModalContent"></div>
+  </div>
+
+  <!-- Policy Modal -->
+  <div id="policyModal" class="modal-backdrop">
+    <div class="modal-sheet" id="policyModalContent"></div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      updateDoc,
+      collection,
+      query,
+      where,
+      getDocs,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCr-trujUZHUzux-gODezY4_r0i6oIojG8",
+      authDomain: "gen-lang-client-0802920972.firebaseapp.com",
+      projectId: "gen-lang-client-0802920972",
+      storageBucket: "gen-lang-client-0802920972.firebasestorage.app",
+      messagingSenderId: "782758944496",
+      appId: "1:782758944496:android:8e062dfcc0942da16dac35"
+    };
+    const DATABASE_ID = "ai-studio-android-c31edf4a-7254-44e1-aec7-4f4eb75e95e1";
+
+    const app = initializeApp(FIREBASE_CONFIG);
+    const auth = getAuth(app);
+    const db = getFirestore(app, DATABASE_ID);
+    const googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: "select_account" });
+
+    const LANGUAGES = [
+      { code: "en", native: "English", english: "English" },
+      { code: "hi", native: "हिन्दी", english: "Hindi" },
+      { code: "mr", native: "मराठी", english: "Marathi" },
+      { code: "gu", native: "ગુજરાતી", english: "Gujarati" },
+      { code: "bn", native: "বাংলা", english: "Bengali" },
+      { code: "ta", native: "தமிழ்", english: "Tamil" },
+      { code: "te", native: "తెలుగు", english: "Telugu" },
+      { code: "kn", native: "ಕನ್ನಡ", english: "Kannada" },
+      { code: "ml", native: "മലയാളം", english: "Malayalam" },
+      { code: "pa", native: "ਪੰਜਾਬੀ", english: "Punjabi" }
+    ];
+
+    const STRINGS = {
+      en: { home: "Home", categories: "Categories", wishlist: "Wishlist", orders: "Orders", account: "Account", search: "Search products...", shopNow: "Shop Now", topPicks: "Top Picks For You", seeAll: "See All", myCart: "My Cart", addToCart: "Add to Cart", proceed: "Proceed to Checkout", placeOrder: "Place Order", cod: "Cash on Delivery (COD)", upiWa: "Online UPI via WhatsApp", language: "Language", policies: "Legal & Policies", signOut: "Sign Out" },
+      hi: { home: "होम", categories: "श्रेणियाँ", wishlist: "पसंद", orders: "ऑर्डर", account: "अकाउंट", search: "उत्पाद खोजें...", shopNow: "अभी खरीदें", topPicks: "आपके लिए खास", seeAll: "सभी देखें", myCart: "मेरा कार्ट", addToCart: "कार्ट में जोड़ें", proceed: "चेकआउट करें", placeOrder: "ऑर्डर करें", cod: "कैश ऑन डिलीवरी (COD)", upiWa: "व्हाट्सएप पर ऑनलाइन UPI", language: "भाषा", policies: "नियम और नीतियाँ", signOut: "साइन आउट" },
+      mr: { home: "होम", categories: "वर्ग", wishlist: "आवडते", orders: "ऑर्डर", account: "खाते", search: "उत्पादने शोधा...", shopNow: "खरेदी करा", topPicks: "तुमच्यासाठी खास", seeAll: "सर्व पहा", myCart: "माझे कार्ट", addToCart: "कार्टमध्ये जोडा", proceed: "चेकआउट करा", placeOrder: "ऑर्डर करा", cod: "कॅश ऑन डिलिव्हरी (COD)", upiWa: "व्हॉट्सॲपवर ऑनलाइन UPI", language: "भाषा", policies: "धोरणे", signOut: "साइन आउट" },
+      gu: { home: "હોમ", categories: "શ્રેણીઓ", wishlist: "પસંદગી", orders: "ઓર્ડર", account: "ખાતું", search: "ઉત્પાદનો શોધો...", shopNow: "હમણાં ખરીદો", topPicks: "તમારા માટે ખાસ", seeAll: "બધું જુઓ", myCart: "મારું કાર્ટ", addToCart: "કાર્ટમાં ઉમેરો", proceed: "ચેકઆઉટ કરો", placeOrder: "ઓર્ડર કરો", cod: "કેશ ઓન ડિલિવરી (COD)", upiWa: "વોટ્સએપ પર ઓનલાઇન UPI", language: "ભાષા", policies: "નીતિઓ", signOut: "સાઇન આઉટ" },
+      bn: { home: "হোম", categories: "ক্যাটাগরি", wishlist: "পছন্দ", orders: "অর্ডার", account: "অ্যাকাউন্ট", search: "পণ্য খুঁজুন...", shopNow: "এখনই কিনুন", topPicks: "আপনার জন্য সেরা", seeAll: "সব দেখুন", myCart: "আমার কার্ট", addToCart: "কার্টে যোগ করুন", proceed: "চেকআউট করুন", placeOrder: "অর্ডার করুন", cod: "ক্যাশ অন ডেলিভারি (COD)", upiWa: "হোয়াটসঅ্যাপে অনলাইন UPI", language: "ভাষা", policies: "নীতিমালা", signOut: "সাইন আউট" },
+      ta: { home: "முகப்பு", categories: "வகைகள்", wishlist: "விருப்பம்", orders: "ஆர்டர்கள்", account: "கணக்கு", search: "பொருட்களைத் தேடு...", shopNow: "இப்போது வாங்கு", topPicks: "உங்களுக்கானவை", seeAll: "அனைத்தும்", myCart: "என் கூடை", addToCart: "கூடையில் சேர்", proceed: "செக்அவுட்", placeOrder: "ஆர்டர் செய்", cod: "கேஷ் ஆன் டெலிவரி (COD)", upiWa: "வாட்ஸ்அப் ஆன்லைன் UPI", language: "மொழி", policies: "கொள்கைகள்", signOut: "வெளியேறு" },
+      te: { home: "హోమ్", categories: "వర్గాలు", wishlist: "ఇష్టమైనవి", orders: "ఆర్డర్లు", account: "ఖాతా", search: "ఉత్పత్తులు వెతకండి...", shopNow: "ఇప్పుడే కొనండి", topPicks: "మీ కోసం ప్రత్యేకం", seeAll: "అన్నీ చూడు", myCart: "నా కార్ట్", addToCart: "కార్ట్‌లో వేయి", proceed: "చెక్అవుట్", placeOrder: "ఆర్డర్ చేయి", cod: "క్యాష్ ఆన్ డెలివరీ (COD)", upiWa: "వాట్సాప్ ఆన్‌లైన్ UPI", language: "భాష", policies: "విధానాలు", signOut: "సైన్ అవుట్" },
+      kn: { home: "ಮುಖಪುಟ", categories: "ವರ್ಗಗಳು", wishlist: "ಇಷ್ಟಪಟ್ಟವು", orders: "ಆರ್ಡರ್‌ಗಳು", account: "ಖಾತೆ", search: "ಉತ್ಪನ್ನಗಳನ್ನು ಹುಡುಕಿ...", shopNow: "ಈಗಲೇ ಖರೀದಿಸಿ", topPicks: "ನಿಮಗಾಗಿ ಆಯ್ಕೆ", seeAll: "ಎಲ್ಲಾ ನೋಡಿ", myCart: "ನನ್ನ ಕಾರ್ಟ್", addToCart: "ಕಾರ್ಟ್‌ಗೆ ಸೇರಿಸಿ", proceed: "ಚೆಕ್‌ಔಟ್", placeOrder: "ಆರ್ಡರ್ ಮಾಡಿ", cod: "ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ (COD)", upiWa: "ವಾಟ್ಸಾಪ್ ಆನ್‌ಲೈನ್ UPI", language: "ಭಾಷೆ", policies: "ನೀತಿಗಳು", signOut: "ಸೈನ್ ಔಟ್" },
+      ml: { home: "ഹോം", categories: "വിഭാഗങ്ങൾ", wishlist: "ഇഷ്ടപ്പെട്ടവ", orders: "ഓർഡറുകൾ", account: "അക്കൗണ്ട്", search: "ഉൽപ്പന്നങ്ങൾ തിരയുക...", shopNow: "ഇപ്പോൾ വാങ്ങുക", topPicks: "നിങ്ങൾക്കായി", seeAll: "എല്ലാം കാണുക", myCart: "എന്റെ കാർട്ട്", addToCart: "കാർട്ടിൽ ചേർക്കുക", proceed: "ചെക്കൗട്ട്", placeOrder: "ഓർഡർ ചെയ്യുക", cod: "ക്യാഷ് ഓൺ ഡെലിവറി (COD)", upiWa: "വാട്സാപ്പ് ഓൺലൈൻ UPI", language: "ഭാഷ", policies: "നയങ്ങൾ", signOut: "സൈൻ ഔട്ട്" },
+      pa: { home: "ਹੋਮ", categories: "ਸ਼੍ਰੇਣੀਆਂ", wishlist: "ਪਸੰਦ", orders: "ਆਰਡਰ", account: "ਖਾਤਾ", search: "ਉਤਪਾਦ ਲੱਭੋ...", shopNow: "ਹੁਣੇ ਖਰੀਦੋ", topPicks: "ਤੁਹਾਡੇ ਲਈ ਖਾਸ", seeAll: "ਸਭ ਦੇਖੋ", myCart: "ਮੇਰਾ ਕਾਰਟ", addToCart: "ਕਾਰਟ ਵਿੱਚ ਜੋੜੋ", proceed: "ਚੈੱਕਆਉਟ", placeOrder: "ਆਰਡਰ ਕਰੋ", cod: "ਕੈਸ਼ ਆਨ ਡਿਲਿਵਰੀ (COD)", upiWa: "ਵਟਸਐਪ 'ਤੇ ਆਨਲਾਈਨ UPI", language: "ਭਾਸ਼ਾ", policies: "ਨੀਤੀਆਂ", signOut: "ਸਾਈਨ ਆਉਟ" }
+    };
+
+    const state = {
+      slug: "",
+      store: null,
+      products: [],
+      tab: "home",
+      activeCategory: "All",
+      searchQuery: "",
+      lang: localStorage.getItem("ob_lang") || "en",
+      user: null,
+      profile: null,
+      wishlistIds: [],
+      orders: [],
+      cart: [],
+      isBusy: false,
+      unsubProfile: null,
+      unsubOrders: null,
+      checkoutForm: {
+        name: localStorage.getItem("ob_name") || "",
+        phone: localStorage.getItem("ob_phone") || "",
+        address: localStorage.getItem("ob_addr") || "",
+        note: "",
+        paymentMethod: "COD"
+      },
+      cartStep: "cart",
+      lastCreatedWaOrder: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const t = (key) => (STRINGS[state.lang] || STRINGS.en)[key] || STRINGS.en[key] || key;
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function toImageSrc(base64) {
+      if (!base64 || typeof base64 !== "string") return "";
+      const s = base64.trim();
+      if (!s) return "";
+      if (s.startsWith("data:image/") || s.startsWith("http://") || s.startsWith("https://")) return s;
+      return "data:image/jpeg;base64," + s;
+    }
+
+    function formatWaPhone(phone) {
+      const digits = String(phone || "").replace(/\D/g, "");
+      return digits.length === 10 ? "91" + digits : digits;
+    }
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2800);
+    }
+
+    function getSlugFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get("s") || params.get("store") || "").trim().toLowerCase();
+      if (q) return q;
+      const hashSlug = window.location.hash.replace(/^#\/?/, "").trim().toLowerCase();
+      if (hashSlug && /^[a-z0-9-]+$/.test(hashSlug)) return hashSlug;
+      return "";
+    }
+
+    function applyNavLanguage() {
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        el.textContent = t(el.getAttribute("data-i18n"));
+      });
+    }
+
+    function setActiveTab(tab) {
+      state.tab = tab;
+      document.querySelectorAll(".nav-tab").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-tab") === tab);
+      });
+      renderCurrentTab();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function loadCart() {
+      if (!state.store) return;
+      try {
+        const raw = localStorage.getItem("ob_cart_" + state.store.id);
+        state.cart = raw ? JSON.parse(raw) : [];
+      } catch { state.cart = []; }
+      updateCartBadge();
+    }
+
+    function saveCart() {
+      if (!state.store) return;
+      try { localStorage.setItem("ob_cart_" + state.store.id, JSON.stringify(state.cart)); } catch {}
+      updateCartBadge();
+    }
+
+    function updateCartBadge() {
+      const qty = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      const badge = $("cartBadge");
+      badge.textContent = qty > 9 ? "9+" : String(qty);
+      badge.classList.toggle("hidden", qty === 0);
+    }
+
+    function addToCart(product, qty = 1, size = "", color = "") {
+      const key = `${product.id}_${size}_${color}`;
+      const existing = state.cart.find((c) => c.key === key);
+      if (existing) {
+        existing.qty = Math.min(99, existing.qty + qty);
+      } else {
+        state.cart.push({
+          key,
+          productId: product.id,
+          name: product.name,
+          imageBase64: product.imageBase64 || "",
+          priceInr: Math.max(1, Math.round(Number(product.priceInr) || 0)),
+          mrpInr: Math.max(1, Math.round(Number(product.mrpInr) || Number(product.priceInr) || 0)),
+          unitLabel: product.unitLabel || "1 Unit",
+          size,
+          color,
+          qty
+        });
+      }
+      saveCart();
+      showToast(`Added ${product.name} to cart`);
+    }
+
+    function categorySvg(cat) {
+      const k = String(cat || "").toLowerCase();
+      if (k === "all") return `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>`;
+      if (k.includes("feature") || k.includes("best") || k.includes("new")) return `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+      if (k.includes("fashion") || k.includes("cloth") || k.includes("men") || k.includes("women") || k.includes("kurta") || k.includes("shirt")) return `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>`;
+      if (k.includes("grocer") || k.includes("food") || k.includes("snack") || k.includes("dairy") || k.includes("bakery")) return `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>`;
+      if (k.includes("electr") || k.includes("mobile") || k.includes("phone") || k.includes("audio")) return `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`;
+      if (k.includes("watch") || k.includes("accessor") || k.includes("jewel")) return `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><polyline points="12 9 12 12 13.5 13.5"/></svg>`;
+      return `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`;
+    }
+
+    function statusLabel(st) {
+      const m = { PENDING_VERIFICATION: "Verify First", ACCEPTED: "Accepted", PACKING: "Packing", OUT_FOR_DELIVERY: "Out for Delivery", DELIVERED: "Delivered", REJECTED: "Rejected", CANCELLED: "Cancelled" };
+      return m[st] || st;
+    }
+
+    // ==================== FIREBASE AUTH & CUSTOMER PROFILE ====================
+    async function signInWithGoogleWeb() {
+      try {
+        await signInWithPopup(auth, googleProvider);
+        showToast("Signed in with Google!");
+      } catch (err) {
+        if (err?.code === "auth/popup-blocked" || err?.code === "auth/operation-not-supported-in-this-environment") {
+          await signInWithRedirect(auth, googleProvider);
+        } else if (err?.code === "auth/unauthorized-domain") {
+          showToast("Domain not authorized yet in Firebase Auth settings.");
+        } else if (err?.code !== "auth/popup-closed-by-user") {
+          showToast(err?.message || "Google Sign-In failed. Please try again.");
+        }
+      }
+    }
+
+    async function ensureUserProfile(user) {
+      const ref = doc(db, "ownbazaar_users", user.uid);
+      const snap = await getDoc(ref);
+      if (!snap.exists()) {
+        await setDoc(ref, {
+          uid: user.uid,
+          email: (user.email || "").slice(0, 120),
+          displayName: (user.displayName || (user.email || "Customer").split("@")[0]).slice(0, 80),
+          phone: (state.checkoutForm.phone || "").replace(/\D/g, "").slice(0, 15),
+          savedAddress: (state.checkoutForm.address || "").slice(0, 300),
+          preferredLanguage: state.lang || "en",
+          policyAccepted: true,
+          policyAcceptedAtMillis: Date.now(),
+          wishlistProductIds: state.wishlistIds.slice(0, 100),
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+      }
+    }
+
+    function attachUserListeners(user) {
+      if (state.unsubProfile) { state.unsubProfile(); state.unsubProfile = null; }
+      if (state.unsubOrders) { state.unsubOrders(); state.unsubOrders = null; }
+
+      const userRef = doc(db, "ownbazaar_users", user.uid);
+      state.unsubProfile = onSnapshot(userRef, (snap) => {
+        if (snap.exists()) {
+          const data = snap.data();
+          state.profile = data;
+          if (Array.isArray(data.wishlistProductIds)) {
+            state.wishlistIds = data.wishlistProductIds;
+          }
+          if (data.displayName && !state.checkoutForm.name) state.checkoutForm.name = data.displayName;
+          if (data.phone && !state.checkoutForm.phone) state.checkoutForm.phone = data.phone;
+          if (data.savedAddress && !state.checkoutForm.address) state.checkoutForm.address = data.savedAddress;
+          renderCurrentTab();
+          if ($("cartModal").classList.contains("open")) renderCartModal();
+        }
+      });
+
+      if (state.store) {
+        const ordersQ = query(
+          collection(db, "ownbazaar_orders"),
+          where("customerUid", "==", user.uid),
+          where("storeId", "==", state.store.id)
+        );
+        state.unsubOrders = onSnapshot(ordersQ, (snap) => {
+          const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          list.sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+          state.orders = list;
+          if (state.tab === "orders") renderCurrentTab();
+        });
+      }
+    }
+
+    async function toggleWishlist(productId) {
+      const exists = state.wishlistIds.includes(productId);
+      const next = exists
+        ? state.wishlistIds.filter((id) => id !== productId)
+        : [...state.wishlistIds, productId].slice(0, 100);
+      state.wishlistIds = next;
+      try { localStorage.setItem("ob_wish_" + (state.store?.id || "all"), JSON.stringify(next)); } catch {}
+      renderCurrentTab();
+
+      if (state.user) {
+        try {
+          await updateDoc(doc(db, "ownbazaar_users", state.user.uid), {
+            wishlistProductIds: next,
+            updatedAt: serverTimestamp()
+          });
+        } catch {}
+      }
+      showToast(exists ? "Removed from wishlist" : "Saved to wishlist");
+    }
+
+    async function saveProfileDetails(name, phone, address) {
+      if (!state.user) return;
+      const cleanName = String(name || "").trim().slice(0, 80);
+      const cleanPhone = String(phone || "").replace(/\D/g, "").slice(0, 15);
+      const cleanAddr = String(address || "").trim().slice(0, 300);
+      if (cleanName.length < 2) { showToast("Enter a valid name"); return; }
+
+      try {
+        await updateDoc(doc(db, "ownbazaar_users", state.user.uid), {
+          displayName: cleanName,
+          phone: cleanPhone,
+          savedAddress: cleanAddr,
+          updatedAt: serverTimestamp()
+        });
+        state.checkoutForm.name = cleanName;
+        state.checkoutForm.phone = cleanPhone;
+        state.checkoutForm.address = cleanAddr;
+        localStorage.setItem("ob_name", cleanName);
+        localStorage.setItem("ob_phone", cleanPhone);
+        localStorage.setItem("ob_addr", cleanAddr);
+        showToast("Profile saved!");
+      } catch (e) {
+        showToast("Could not save profile: " + (e?.message || "Try again"));
+      }
+    }
+
+    // ==================== DIRECT ORDER SUBMISSION TO FIRESTORE ====================
+    async function submitOrderToFirestore() {
+      const store = state.store;
+      const user = state.user;
+      if (!store || !user || state.cart.length === 0) return;
+
+      const cleanName = state.checkoutForm.name.trim().slice(0, 80);
+      const cleanPhone = state.checkoutForm.phone.replace(/\D/g, "").slice(0, 15);
+      const cleanAddr = state.checkoutForm.address.trim().slice(0, 300);
+      const cleanNote = state.checkoutForm.note.trim().slice(0, 250);
+      const method = state.checkoutForm.paymentMethod === "WHATSAPP_ONLINE" ? "WHATSAPP_ONLINE" : "COD";
+
+      if (cleanName.length < 2) { showToast("Enter your full name"); return; }
+      if (cleanPhone.length < 10) { showToast("Enter a valid 10-digit phone number"); return; }
+      if (cleanAddr.length < 5) { showToast("Enter your complete delivery address"); return; }
+
+      const subtotal = Math.round(state.cart.reduce((s, i) => s + (i.priceInr * i.qty), 0));
+      const discount = Math.max(0, Math.round(state.cart.reduce((s, i) => s + Math.max(0, (i.mrpInr - i.priceInr) * i.qty), 0)));
+      const freeAbove = Number(store.freeDeliveryAboveInr) || 0;
+      const baseFee = Number(store.deliveryFeeInr) || 0;
+      const deliveryFee = (freeAbove > 0 && subtotal >= freeAbove) ? 0 : Math.max(0, Math.round(baseFee));
+      const total = Math.max(1, subtotal + deliveryFee);
+      const itemCount = state.cart.reduce((s, i) => s + i.qty, 0);
+
+      const itemsSummary = state.cart.map((i) => {
+        const variant = [i.color, i.size].filter(Boolean).join(" / ");
+        return `${i.qty}x ${i.name}${variant ? ` (${variant})` : ""} - ₹${i.priceInr * i.qty}`;
+      }).join("\n").slice(0, 1500);
+
+      const orderNumber = "OB-" + Math.floor(100000 + Math.random() * 900000);
+      const deliveryOtp = String(Math.floor(1000 + Math.random() * 9000));
+
+      state.isBusy = true;
+      renderCartModal();
+
+      try {
+        await ensureUserProfile(user);
+        const orderRef = doc(collection(db, "ownbazaar_orders"));
+        const orderPayload = {
+          orderNumber,
+          storeId: store.id,
+          storeName: String(store.storeName || "Store").slice(0, 80),
+          ownerUid: store.ownerUid,
+          customerUid: user.uid,
+          customerName: cleanName,
+          customerPhone: cleanPhone,
+          customerAddress: cleanAddr,
+          orderNote: cleanNote,
+          itemsSummary,
+          itemCount,
+          subtotalInr: subtotal,
+          discountInr: discount,
+          deliveryFeeInr: deliveryFee,
+          totalInr: total,
+          paymentMethod: method,
+          paymentStatus: "UNPAID",
+          status: "PENDING_VERIFICATION",
+          verificationMethod: "NONE",
+          deliveryBoyEmail: "",
+          deliveryBoyName: "",
+          deliveryBoyPhone: "",
+          deliveryOtp,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        };
+
+        await setDoc(orderRef, orderPayload);
+
+        // Persist contact details for next visit
+        localStorage.setItem("ob_name", cleanName);
+        localStorage.setItem("ob_phone", cleanPhone);
+        localStorage.setItem("ob_addr", cleanAddr);
+        try {
+          await updateDoc(doc(db, "ownbazaar_users", user.uid), {
+            displayName: cleanName,
+            phone: cleanPhone,
+            savedAddress: cleanAddr,
+            updatedAt: serverTimestamp()
+          });
+        } catch {}
+
+        // Clear cart
+        state.cart = [];
+        saveCart();
+        state.isBusy = false;
+
+        if (method === "COD") {
+          // COD goes directly to Owner's Android App — NO WhatsApp redirect!
+          $("cartModal").classList.remove("open");
+          state.cartStep = "cart";
+          showToast(`Order ${orderNumber} placed! Sent directly to ${store.storeName}.`);
+          setActiveTab("orders");
+        } else {
+          // Online UPI saved in Owner's App + opens WhatsApp chat with owner for UPI payment
+          const waText = [
+            `Hello ${store.storeName},`,
+            `I just placed an Online UPI Order on Own Bazaar!`,
+            ``,
+            `Order ID: ${orderNumber}`,
+            `Customer: ${cleanName} (${cleanPhone})`,
+            `Address: ${cleanAddr}`,
+            cleanNote ? `Note: ${cleanNote}` : "",
+            ``,
+            `Items:`,
+            itemsSummary,
+            ``,
+            `Total Amount: Rs.${total}`,
+            `Payment Option: Online UPI Payment`,
+            `Please share your UPI ID / QR so I can complete payment and confirm my order.`
+          ].filter((x) => x !== null && x !== undefined).join("\n");
+
+          const waUrl = `https://wa.me/${formatWaPhone(store.whatsappNumber)}?text=${encodeURIComponent(waText)}`;
+          state.lastCreatedWaOrder = { orderNumber, total, waUrl };
+          state.cartStep = "upi_done";
+          renderCartModal();
+          showToast(`Order ${orderNumber} saved! Opening WhatsApp for UPI...`);
+          window.open(waUrl, "_blank", "noopener");
+        }
+      } catch (e) {
+        state.isBusy = false;
+        renderCartModal();
+        showToast("Order failed: " + (e?.message || "Please try again"));
+      }
+    }
+
+    async function cancelCustomerOrder(orderId) {
+      try {
+        await updateDoc(doc(db, "ownbazaar_orders", orderId), {
+          status: "CANCELLED",
+          updatedAt: serverTimestamp()
+        });
+        showToast("Order cancelled");
+      } catch (e) {
+        showToast("Unable to cancel order");
+      }
+    }
+
+    // ==================== RENDER TABS ====================
+    function getCategories() {
+      if (!state.store) return ["All"];
+      const set = new Set([
+        ...(Array.isArray(state.store.categories) ? state.store.categories : []),
+        ...state.products.map((p) => p.category).filter(Boolean)
+      ]);
+      const list = Array.from(set);
+      return ["All", ...(list.length ? list : ["Featured", "Fashion", "Grocery"])];
+    }
+
+    function getFilteredProducts() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return state.products.filter((p) => {
+        const matchCat = state.activeCategory === "All" || (p.category || "").toLowerCase() === state.activeCategory.toLowerCase();
+        const matchSearch = !q ||
+          (p.name || "").toLowerCase().includes(q) ||
+          (p.category || "").toLowerCase().includes(q) ||
+          (p.description || "").toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+    }
+
+    function productCardHtml(p) {
+      const imgSrc = toImageSrc(p.imageBase64);
+      const price = Number(p.priceInr) || 0;
+      const mrp = Number(p.mrpInr) || price;
+      const off = mrp > price ? Math.round(((mrp - price) * 100) / mrp) : 0;
+      const saved = state.wishlistIds.includes(p.id);
+      return `
+        <article class="card product-card" data-pid="${escapeHtml(p.id)}">
+          <div class="product-media">
+            ${imgSrc
+              ? `<img src="${imgSrc}" alt="${escapeHtml(p.name)}" loading="lazy" />`
+              : `<div class="media-placeholder"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>`}
+            ${off > 0 ? `<span class="off-badge">-${off}%</span>` : ""}
+            <button type="button" class="heart-btn ${saved ? "saved" : ""}" data-wish="${escapeHtml(p.id)}" aria-label="Wishlist">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="${saved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+          </div>
+          <div class="product-info">
+            <div class="product-name">${escapeHtml(p.name)}</div>
+            <div class="product-meta">${escapeHtml(p.unitLabel || p.category || "1 Unit")}</div>
+            <div class="price-line">
+              <span class="price-now">₹${price}</span>
+              ${mrp > price ? `<span class="price-mrp">₹${mrp}</span>` : ""}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function bindProductGridEvents(root) {
+      root.querySelectorAll("[data-pid]").forEach((card) => {
+        const pid = card.getAttribute("data-pid");
+        const prod = state.products.find((x) => x.id === pid);
+        if (!prod) return;
+        card.addEventListener("click", (e) => {
+          const wishBtn = e.target.closest("[data-wish]");
+          if (wishBtn) {
+            e.stopPropagation();
+            toggleWishlist(pid);
+            return;
+          }
+          openProductModal(prod);
+        });
+      });
+    }
+
+    function renderHomeTab() {
+      const store = state.store;
+      const cats = getCategories();
+      const filtered = getFilteredProducts();
+      const coverSrc = toImageSrc(store.bannerBase64);
+      const freeAbove = Number(store.freeDeliveryAboveInr) || 0;
+
+      $("appRoot").innerHTML = `
+        <div class="search-pill">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ink-muted);flex-shrink:0;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="homeSearchInput" type="search" placeholder="${escapeHtml(t("search"))}" value="${escapeHtml(state.searchQuery)}" />
+        </div>
+
+        <section class="card hero-split">
+          <div class="hero-left">
+            <span class="pill-badge">${escapeHtml(store.category || "LOCAL STORE")}</span>
+            <h1 class="hero-title">${escapeHtml(store.storeName)}</h1>
+            <div class="hero-sub">${escapeHtml(store.tagline || "Order direct via COD or WhatsApp UPI")}</div>
+            <div style="margin-top:4px;">
+              <button type="button" class="btn btn-obsidian" id="heroShopBtn" style="padding:9px 16px;font-size:12.5px;">
+                ${escapeHtml(t("shopNow"))} →
+              </button>
+            </div>
+          </div>
+          <div class="hero-right">
+            ${coverSrc
+              ? `<img src="${coverSrc}" alt="${escapeHtml(store.storeName)}" />`
+              : `<div class="brand-mark-stack"><div class="l1">Own</div><div class="l2">Baz<b>a</b>ar</div><div class="l3">STORE</div></div>`}
+          </div>
+        </section>
+
+        <div class="cat-circles" id="homeCatCircles">
+          ${cats.map((c) => `
+            <button type="button" class="cat-circle-item ${c === state.activeCategory ? "active" : ""}" data-cat="${escapeHtml(c)}">
+              <div class="cat-circle-icon">${categorySvg(c)}</div>
+              <span class="cat-circle-label">${escapeHtml(c)}</span>
+            </button>
+          `).join("")}
+        </div>
+
+        <div class="section-row">
+          <h2>${state.activeCategory === "All" ? escapeHtml(t("topPicks")) : escapeHtml(state.activeCategory)}</h2>
+          <button type="button" class="link-btn" id="seeAllBtn">${escapeHtml(t("seeAll"))}</button>
+        </div>
+
+        ${filtered.length === 0 ? `
+          <div class="card center-card">
+            <h3 style="font-size:16px;">No matching products</h3>
+            <p style="margin:0;font-size:13px;color:var(--ink-sub);">Try another category or clear your search.</p>
+          </div>
+        ` : `<div class="products-grid" id="homeGrid">${filtered.map(productCardHtml).join("")}</div>`}
+
+        <div class="card-sand promo-card">
+          <div class="promo-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <div style="flex:1;">
+            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:10px;font-weight:800;letter-spacing:0.06em;color:var(--ink);">DIRECT COD &amp; WHATSAPP UPI</div>
+            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;margin-top:2px;">Fast Local Delivery</div>
+            <div style="font-size:12px;color:var(--ink-sub);margin-top:2px;">
+              ${freeAbove > 0 ? `Free delivery above ₹${freeAbove} • 4-Digit OTP safe` : "Verified orders • 4-Digit OTP safe delivery"}
+            </div>
+          </div>
+        </div>
+      `;
+
+      $("homeSearchInput").addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        renderHomeTab();
+        const el = $("homeSearchInput");
+        el.focus();
+        el.setSelectionRange(el.value.length, el.value.length);
+      });
+      $("heroShopBtn").onclick = () => setActiveTab("categories");
+      $("seeAllBtn").onclick = () => setActiveTab("categories");
+      $("homeCatCircles").querySelectorAll("[data-cat]").forEach((btn) => {
+        btn.onclick = () => {
+          state.activeCategory = btn.getAttribute("data-cat");
+          renderHomeTab();
+        };
+      });
+      const grid = $("homeGrid");
+      if (grid) bindProductGridEvents(grid);
+    }
+
+    function renderCategoriesTab() {
+      const cats = getCategories();
+      const filtered = getFilteredProducts();
+
+      $("appRoot").innerHTML = `
+        <div class="pill-row" id="catPills">
+          ${cats.map((c) => {
+            const count = c === "All" ? state.products.length : state.products.filter((p) => (p.category || "").toLowerCase() === c.toLowerCase()).length;
+            return `<button type="button" class="filter-pill ${c === state.activeCategory ? "active" : ""}" data-cat="${escapeHtml(c)}">${escapeHtml(c)} (${count})</button>`;
+          }).join("")}
+        </div>
+
+        ${filtered.length === 0 ? `
+          <div class="card center-card">
+            <h3 style="font-size:16px;">No products in ${escapeHtml(state.activeCategory)}</h3>
+            <p style="margin:0;font-size:13px;color:var(--ink-sub);">Check back soon for new arrivals.</p>
+          </div>
+        ` : `<div class="products-grid" id="catGrid">${filtered.map(productCardHtml).join("")}</div>`}
+      `;
+
+      $("catPills").querySelectorAll("[data-cat]").forEach((b) => {
+        b.onclick = () => {
+          state.activeCategory = b.getAttribute("data-cat");
+          renderCategoriesTab();
+        };
+      });
+      const grid = $("catGrid");
+      if (grid) bindProductGridEvents(grid);
+    }
+
+    function renderWishlistTab() {
+      const items = state.products.filter((p) => state.wishlistIds.includes(p.id));
+      if (items.length === 0) {
+        $("appRoot").innerHTML = `
+          <div class="card center-card">
+            <div class="icon-circle-lg">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <h2 style="font-size:20px;">Your wishlist is empty</h2>
+            <p style="margin:0;font-size:13px;color:var(--ink-sub);max-width:290px;">Tap the heart icon on any product to save it here for quick shopping.</p>
+            <button type="button" class="btn btn-obsidian" id="wishBrowseBtn" style="margin-top:6px;">Browse Store</button>
+          </div>
+        `;
+        $("wishBrowseBtn").onclick = () => setActiveTab("home");
+        return;
+      }
+
+      $("appRoot").innerHTML = `
+        <div class="section-row">
+          <h2>Saved Items (${items.length})</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;" id="wishList">
+          ${items.map((p) => {
+            const imgSrc = toImageSrc(p.imageBase64);
+            const price = Number(p.priceInr) || 0;
+            const mrp = Number(p.mrpInr) || price;
+            const off = mrp > price ? Math.round(((mrp - price) * 100) / mrp) : 0;
+            return `
+              <div class="card" style="padding:12px;display:flex;align-items:center;gap:12px;cursor:pointer;" data-pid="${escapeHtml(p.id)}">
+                <div style="width:74px;height:74px;border-radius:14px;overflow:hidden;background:var(--ivory);flex-shrink:0;">
+                  ${imgSrc ? `<img src="${imgSrc}" style="width:100%;height:100%;object-fit:cover;" />` : ""}
+                </div>
+                <div style="flex:1;min-width:0;">
+                  <div class="product-name">${escapeHtml(p.name)}</div>
+                  <div class="product-meta">${escapeHtml(p.unitLabel || "1 Unit")}</div>
+                  <div class="price-line">
+                    <span class="price-now">₹${price}</span>
+                    ${off > 0 ? `<span class="pill-badge">${off}% OFF</span>` : ""}
+                  </div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:6px;">
+                  <button type="button" class="circle-btn" data-wish="${escapeHtml(p.id)}" title="Remove">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </button>
+                  <button type="button" class="circle-btn" data-quick-bag="${escapeHtml(p.id)}" title="Add to cart">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      $("wishList").querySelectorAll("[data-pid]").forEach((row) => {
+        const pid = row.getAttribute("data-pid");
+        const prod = state.products.find((x) => x.id === pid);
+        if (!prod) return;
+        row.onclick = (e) => {
+          if (e.target.closest("[data-wish]")) { e.stopPropagation(); toggleWishlist(pid); return; }
+          if (e.target.closest("[data-quick-bag]")) {
+            e.stopPropagation();
+            addToCart(prod, 1, prod.sizes?.[0] || "", prod.colors?.[0] || "");
+            return;
+          }
+          openProductModal(prod);
+        };
+      });
+    }
+
+    function renderOrdersTab() {
+      if (!state.user) {
+        $("appRoot").innerHTML = `
+          <div class="card center-card">
+            <div class="icon-circle-lg">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <h2 style="font-size:20px;">Sign in to View Orders</h2>
+            <p style="margin:0;font-size:13px;color:var(--ink-sub);max-width:300px;">Sign in with Google to save your Customer ID, track live order status, and view your 4-digit Delivery OTP anytime.</p>
+            <button type="button" class="btn btn-obsidian" id="ordersGoogleBtn" style="margin-top:6px;">Continue with Google</button>
+          </div>
+        `;
+        $("ordersGoogleBtn").onclick = signInWithGoogleWeb;
+        return;
+      }
+
+      if (state.orders.length === 0) {
+        $("appRoot").innerHTML = `
+          <div class="card center-card">
+            <div class="icon-circle-lg">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <h2 style="font-size:20px;">No Orders Yet</h2>
+            <p style="margin:0;font-size:13px;color:var(--ink-sub);max-width:300px;">Your order history, delivery OTP, and live tracking timeline for ${escapeHtml(state.store.storeName)} will appear here.</p>
+            <button type="button" class="btn btn-obsidian" id="ordersShopBtn" style="margin-top:6px;">Start Shopping</button>
+          </div>
+        `;
+        $("ordersShopBtn").onclick = () => setActiveTab("home");
+        return;
+      }
+
+      const stages = [
+        ["PENDING_VERIFICATION", "Placed & Verification"],
+        ["ACCEPTED", "Verified & Accepted"],
+        ["PACKING", "Packing"],
+        ["OUT_FOR_DELIVERY", "Out for Delivery"],
+        ["DELIVERED", "Delivered"]
+      ];
+
+      $("appRoot").innerHTML = `
+        <div class="section-row">
+          <h2>My Orders (${state.orders.length})</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;" id="ordersList">
+          ${state.orders.map((o) => {
+            const idx = stages.findIndex((s) => s[0] === o.status);
+            const badgeClass = o.status === "DELIVERED" ? "dark" : (o.status === "REJECTED" || o.status === "CANCELLED") ? "danger" : "";
+            const showOtp = ["ACCEPTED", "PACKING", "OUT_FOR_DELIVERY"].includes(o.status);
+            return `
+              <div class="card order-card">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                  <div>
+                    <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:15px;">${escapeHtml(o.storeName)}</div>
+                    <div class="mono" style="font-size:12px;color:var(--ink-sub);margin-top:2px;">${escapeHtml(o.orderNumber)} • ₹${o.totalInr} (${escapeHtml(o.paymentMethod)})</div>
+                  </div>
+                  <span class="pill-badge ${badgeClass}">${escapeHtml(statusLabel(o.status))}</span>
+                </div>
+
+                <div class="items-strip">${escapeHtml(o.itemsSummary)}</div>
+
+                ${!["REJECTED", "CANCELLED"].includes(o.status) ? `
+                  <div class="timeline">
+                    ${stages.map(([stKey, stTitle], sIdx) => {
+                      const done = sIdx <= idx;
+                      const current = sIdx === idx;
+                      return `
+                        <div class="timeline-row ${done ? "done" : ""} ${current ? "current" : ""}">
+                          <span>${done ? "●" : "○"}</span>
+                          <span>${escapeHtml(stTitle)}</span>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                ` : ""}
+
+                ${showOtp ? `
+                  <div class="otp-banner">
+                    <div>
+                      <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:800;">Delivery Confirmation OTP</div>
+                      <div style="font-size:11.5px;color:var(--ink-sub);margin-top:2px;">Share only when your order arrives.</div>
+                    </div>
+                    <div class="otp-box">${escapeHtml(o.deliveryOtp || "----")}</div>
+                  </div>
+                ` : ""}
+
+                ${o.deliveryBoyName && ["PACKING", "OUT_FOR_DELIVERY"].includes(o.status) ? `
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                    <span style="font-size:12.5px;font-weight:600;">Rider: ${escapeHtml(o.deliveryBoyName)}</span>
+                    ${o.deliveryBoyPhone ? `<a class="btn btn-outline" style="padding:6px 12px;font-size:12px;" href="tel:${escapeHtml(o.deliveryBoyPhone)}">Call Rider</a>` : ""}
+                  </div>
+                ` : ""}
+
+                ${o.paymentMethod === "WHATSAPP_ONLINE" && o.paymentStatus === "UNPAID" && !["REJECTED", "CANCELLED", "DELIVERED"].includes(o.status) ? `
+                  <a class="btn btn-whatsapp btn-full" href="https://wa.me/${formatWaPhone(state.store.whatsappNumber)}?text=${encodeURIComponent(`Hello ${o.storeName}, following up on UPI payment for Order ${o.orderNumber} (Rs.${o.totalInr}).`)}" target="_blank" rel="noopener">
+                    Pay UPI on WhatsApp
+                  </a>
+                ` : ""}
+
+                ${o.status === "PENDING_VERIFICATION" ? `
+                  <button type="button" class="btn btn-danger-soft btn-full" data-cancel-order="${escapeHtml(o.id)}">Cancel Order</button>
+                ` : ""}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      $("ordersList").querySelectorAll("[data-cancel-order]").forEach((btn) => {
+        btn.onclick = () => cancelCustomerOrder(btn.getAttribute("data-cancel-order"));
+      });
+    }
+
+    function renderAccountTab() {
+      const store = state.store;
+      const p = state.profile;
+      const nameVal = p?.displayName || state.user?.displayName || state.checkoutForm.name || "";
+      const phoneVal = p?.phone || state.checkoutForm.phone || "";
+      const addrVal = p?.savedAddress || state.checkoutForm.address || "";
+
+      $("appRoot").innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          ${!state.user ? `
+            <div class="card center-card" style="margin:0;">
+              <div class="icon-circle-lg">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <h2 style="font-size:20px;">Create Your Customer Profile</h2>
+              <p style="margin:0;font-size:13px;color:var(--ink-sub);max-width:300px;">Sign in with Google so your saved address, wishlist, and order history stay ready whenever you visit ${escapeHtml(store.storeName)}.</p>
+              <button type="button" class="btn btn-obsidian btn-full" id="accGoogleBtn" style="margin-top:6px;">Continue with Google</button>
+            </div>
+          ` : `
+            <div class="card" style="padding:18px;display:flex;flex-direction:column;gap:12px;">
+              <div>
+                <h2 style="font-size:19px;">Saved Customer Profile</h2>
+                <div style="font-size:12.5px;color:var(--ink-sub);margin-top:3px;font-weight:600;">${escapeHtml(state.user.email || "")}</div>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Display Name</label>
+                <input id="accName" class="input" value="${escapeHtml(nameVal)}" placeholder="Your name" />
+              </div>
+              <div class="field-group">
+                <label class="field-label">Saved Phone Number</label>
+                <input id="accPhone" class="input" type="tel" value="${escapeHtml(phoneVal)}" placeholder="10-digit mobile number" />
+              </div>
+              <div class="field-group">
+                <label class="field-label">Saved Delivery Address</label>
+                <textarea id="accAddr" class="input" rows="2" placeholder="House no, Street, Landmark">${escapeHtml(addrVal)}</textarea>
+              </div>
+              <button type="button" class="btn btn-obsidian btn-full" id="accSaveBtn">Save Details</button>
+            </div>
+          `}
+
+          ${store.storePolicy ? `
+            <div class="card-sand" style="padding:16px;">
+              <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:13.5px;margin-bottom:4px;">${escapeHtml(store.storeName)} Policy</div>
+              <div style="font-size:12.5px;color:var(--ink-sub);line-height:1.5;">${escapeHtml(store.storePolicy)}</div>
+              ${store.address ? `<div style="font-size:12px;color:var(--ink-sub);margin-top:8px;"><b>Address:</b> ${escapeHtml(store.address)}</div>` : ""}
+              ${store.openHours ? `<div style="font-size:12px;color:var(--ink-sub);margin-top:3px;"><b>Timings:</b> ${escapeHtml(store.openHours)}</div>` : ""}
+            </div>
+          ` : ""}
+
+          <div class="card" style="padding:6px 0;">
+            <button type="button" class="settings-row" id="accLangRow">
+              <div class="settings-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+              <span style="flex:1;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14px;color:var(--ink);">${escapeHtml(t("language"))}</span>
+              <span style="color:var(--ink-muted);">›</span>
+            </button>
+            <div class="divider"></div>
+            <button type="button" class="settings-row" id="accPolicyRow">
+              <div class="settings-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+              <span style="flex:1;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14px;color:var(--ink);">${escapeHtml(t("policies"))}</span>
+              <span style="color:var(--ink-muted);">›</span>
+            </button>
+            ${state.user ? `
+              <div class="divider"></div>
+              <button type="button" class="settings-row" id="accSignOutRow">
+                <div class="settings-icon" style="background:var(--danger-soft);color:var(--danger);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></div>
+                <span style="flex:1;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14px;color:var(--danger);">${escapeHtml(t("signOut"))}</span>
+                <span style="color:var(--ink-muted);">›</span>
+              </button>
+            ` : ""}
+          </div>
+        </div>
+      `;
+
+      if ($("accGoogleBtn")) $("accGoogleBtn").onclick = signInWithGoogleWeb;
+      if ($("accSaveBtn")) {
+        $("accSaveBtn").onclick = () => saveProfileDetails($("accName").value, $("accPhone").value, $("accAddr").value);
+      }
+      $("accLangRow").onclick = openLangModal;
+      $("accPolicyRow").onclick = openPolicyModal;
+      if ($("accSignOutRow")) {
+        $("accSignOutRow").onclick = async () => {
+          await signOut(auth);
+          showToast("Signed out");
+        };
+      }
+    }
+
+    function renderCurrentTab() {
+      if (!state.store) return;
+      if (state.tab === "home") renderHomeTab();
+      else if (state.tab === "categories") renderCategoriesTab();
+      else if (state.tab === "wishlist") renderWishlistTab();
+      else if (state.tab === "orders") renderOrdersTab();
+      else if (state.tab === "account") renderAccountTab();
+    }
+
+    // ==================== MODALS ====================
+    function openProductModal(product) {
+      let qty = 1;
+      let selectedSize = Array.isArray(product.sizes) && product.sizes.length ? product.sizes[0] : "";
+      let selectedColor = Array.isArray(product.colors) && product.colors.length ? product.colors[0] : "";
+
+      const render = () => {
+        const imgSrc = toImageSrc(product.imageBase64);
+        const price = Number(product.priceInr) || 0;
+        const mrp = Number(product.mrpInr) || price;
+        const off = mrp > price ? Math.round(((mrp - price) * 100) / mrp) : 0;
+
+        $("productModalContent").innerHTML = `
+          <button type="button" class="modal-close" id="closeProdModal">×</button>
+          <div style="border-radius:18px;overflow:hidden;background:var(--ivory);margin-bottom:14px;max-height:250px;">
+            ${imgSrc
+              ? `<img src="${imgSrc}" alt="${escapeHtml(product.name)}" style="width:100%;height:230px;object-fit:cover;display:block;" />`
+              : `<div style="height:170px;display:flex;align-items:center;justify-content:center;color:var(--ink-muted);">No Image</div>`}
+          </div>
+          <div style="font-size:12px;color:var(--ink-sub);font-weight:600;">${escapeHtml(product.category || "Featured")} • ${escapeHtml(product.unitLabel || "1 Unit")}</div>
+          <h2 style="font-size:21px;margin:4px 0 6px;">${escapeHtml(product.name)}</h2>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+            <span class="price-now" style="font-size:23px;">₹${price}</span>
+            ${mrp > price ? `<span class="price-mrp" style="font-size:14px;">₹${mrp}</span>` : ""}
+            ${off > 0 ? `<span class="pill-badge">${off}% OFF</span>` : ""}
+          </div>
+          ${product.description ? `<p style="font-size:13px;color:var(--ink-sub);line-height:1.5;margin:0 0 14px;">${escapeHtml(product.description)}</p>` : ""}
+
+          ${Array.isArray(product.colors) && product.colors.length ? `
+            <div style="margin-bottom:14px;">
+              <div class="field-label">Color: ${escapeHtml(selectedColor)}</div>
+              <div class="variant-group">
+                ${product.colors.map((cl) => `<button type="button" class="variant-chip ${cl === selectedColor ? "selected" : ""}" data-color="${escapeHtml(cl)}">${escapeHtml(cl)}</button>`).join("")}
+              </div>
+            </div>
+          ` : ""}
+
+          ${Array.isArray(product.sizes) && product.sizes.length ? `
+            <div style="margin-bottom:14px;">
+              <div class="field-label">Size: ${escapeHtml(selectedSize)}</div>
+              <div class="variant-group">
+                ${product.sizes.map((sz) => `<button type="button" class="variant-chip ${sz === selectedSize ? "selected" : ""}" data-size="${escapeHtml(sz)}">${escapeHtml(sz)}</button>`).join("")}
+              </div>
+            </div>
+          ` : ""}
+
+          <div style="display:flex;align-items:center;gap:10px;margin-top:16px;">
+            <div class="qty-stepper">
+              <button type="button" class="qty-btn" id="pQtyDec">−</button>
+              <strong style="min-width:20px;text-align:center;">${qty}</strong>
+              <button type="button" class="qty-btn" id="pQtyInc">+</button>
+            </div>
+            <button type="button" class="btn btn-obsidian" id="pAddBtn" style="flex:1;">
+              ${escapeHtml(t("addToCart"))} • ₹${price * qty}
+            </button>
+          </div>
+        `;
+
+        $("closeProdModal").onclick = () => $("productModal").classList.remove("open");
+        $("pQtyDec").onclick = () => { if (qty > 1) { qty--; render(); } };
+        $("pQtyInc").onclick = () => { if (qty < 99) { qty++; render(); } };
+        $("productModalContent").querySelectorAll("[data-size]").forEach((b) => { b.onclick = () => { selectedSize = b.getAttribute("data-size"); render(); }; });
+        $("productModalContent").querySelectorAll("[data-color]").forEach((b) => { b.onclick = () => { selectedColor = b.getAttribute("data-color"); render(); }; });
+        $("pAddBtn").onclick = () => {
+          addToCart(product, qty, selectedSize, selectedColor);
+          $("productModal").classList.remove("open");
+        };
+      };
+
+      render();
+      $("productModal").classList.add("open");
+    }
+
+    function openCartModal() {
+      state.cartStep = "cart";
+      renderCartModal();
+      $("cartModal").classList.add("open");
+    }
+
+    function renderCartModal() {
+      const store = state.store;
+      if (!store) return;
+
+      if (state.cartStep === "upi_done" && state.lastCreatedWaOrder) {
+        const ord = state.lastCreatedWaOrder;
+        $("cartModalContent").innerHTML = `
+          <button type="button" class="modal-close" id="closeCartModal">×</button>
+          <div style="text-align:center;padding:14px 4px;display:flex;flex-direction:column;align-items:center;gap:10px;">
+            <div class="icon-circle-lg" style="background:#E8FAEE;color:var(--whatsapp);">✓</div>
+            <h2 style="font-size:21px;">Order ${escapeHtml(ord.orderNumber)} Saved!</h2>
+            <p style="margin:0;font-size:13px;color:var(--ink-sub);line-height:1.5;">
+              Your order is now in ${escapeHtml(store.storeName)}'s app. Tap below to chat with the owner on WhatsApp and complete your ₹${ord.total} UPI payment.
+            </p>
+            <a class="btn btn-whatsapp btn-full" href="${ord.waUrl}" target="_blank" rel="noopener">Open WhatsApp for UPI Payment</a>
+            <button type="button" class="btn btn-obsidian btn-full" id="goOrdersAfterUpi">View My Orders</button>
+          </div>
+        `;
+        $("closeCartModal").onclick = () => { $("cartModal").classList.remove("open"); setActiveTab("orders"); };
+        $("goOrdersAfterUpi").onclick = () => { $("cartModal").classList.remove("open"); setActiveTab("orders"); };
+        return;
+      }
+
+      if (state.cart.length === 0) {
+        $("cartModalContent").innerHTML = `
+          <button type="button" class="modal-close" id="closeCartModal">×</button>
+          <div style="text-align:center;padding:24px 8px;">
+            <h2 style="font-size:20px;margin-bottom:6px;">Your Cart is Empty</h2>
+            <p style="font-size:13px;color:var(--ink-sub);margin:0 0 16px;">Add products from ${escapeHtml(store.storeName)} to place an order.</p>
+            <button type="button" class="btn btn-obsidian" id="emptyContinueBtn">Browse Store</button>
+          </div>
+        `;
+        $("closeCartModal").onclick = () => $("cartModal").classList.remove("open");
+        $("emptyContinueBtn").onclick = () => $("cartModal").classList.remove("open");
+        return;
+      }
+
+      const subtotal = state.cart.reduce((s, i) => s + (i.priceInr * i.qty), 0);
+      const savings = state.cart.reduce((s, i) => s + Math.max(0, (i.mrpInr - i.priceInr) * i.qty), 0);
+      const freeAbove = Number(store.freeDeliveryAboveInr) || 0;
+      const baseFee = Number(store.deliveryFeeInr) || 0;
+      const deliveryFee = (freeAbove > 0 && subtotal >= freeAbove) ? 0 : baseFee;
+      const total = subtotal + deliveryFee;
+
+      if (state.cartStep === "cart") {
+        const remaining = Math.max(0, freeAbove - subtotal);
+        const pct = freeAbove > 0 ? Math.min(100, Math.round((subtotal / freeAbove) * 100)) : 100;
+
+        $("cartModalContent").innerHTML = `
+          <button type="button" class="modal-close" id="closeCartModal">×</button>
+          <h2 style="font-size:21px;margin-bottom:14px;">${escapeHtml(t("myCart"))} (${state.cart.reduce((s, i) => s + i.qty, 0)})</h2>
+
+          ${freeAbove > 0 ? `
+            <div class="card-sand" style="padding:12px 14px;margin-bottom:14px;">
+              <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:12.5px;font-weight:700;margin-bottom:6px;">
+                ${remaining === 0 ? "Congrats! You unlocked FREE delivery." : `Add ₹${remaining} more for FREE delivery!`}
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;"></div></div>
+            </div>
+          ` : ""}
+
+          <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">
+            ${state.cart.map((item, idx) => `
+              <div style="background:var(--ivory);border:1px solid var(--border);border-radius:16px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                <div style="min-width:0;flex:1;">
+                  <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(item.name)}</div>
+                  <div style="font-size:11.5px;color:var(--ink-sub);margin:2px 0 6px;">${escapeHtml([item.color, item.size, item.unitLabel].filter(Boolean).join(" • "))}</div>
+                  <div class="qty-stepper" style="padding:2px 8px;">
+                    <button type="button" class="qty-btn" data-cdec="${idx}">−</button>
+                    <strong style="font-size:13px;">${item.qty}</strong>
+                    <button type="button" class="qty-btn" data-cinc="${idx}">+</button>
+                  </div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:15px;">₹${item.priceInr * item.qty}</div>
+                  <button type="button" data-crem="${idx}" style="margin-top:6px;background:none;border:none;color:var(--danger);font-size:12px;font-weight:700;cursor:pointer;">Remove</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="field-group" style="margin-bottom:14px;">
+            <input id="cartNoteInput" class="input" placeholder="Add order note (optional)" value="${escapeHtml(state.checkoutForm.note)}" />
+          </div>
+
+          <div style="border-top:1px solid var(--border);padding-top:12px;display:flex;flex-direction:column;gap:6px;margin-bottom:16px;font-size:13.5px;">
+            <div style="display:flex;justify-content:space-between;"><span style="color:var(--ink-sub);">Subtotal</span><strong>₹${subtotal}</strong></div>
+            ${savings > 0 ? `<div style="display:flex;justify-content:space-between;"><span style="color:var(--ink-sub);">Savings</span><strong style="color:var(--success);">-₹${savings}</strong></div>` : ""}
+            <div style="display:flex;justify-content:space-between;"><span style="color:var(--ink-sub);">Delivery</span><strong style="color:${deliveryFee === 0 ? "var(--success)" : "var(--ink)"};">${deliveryFee === 0 ? "FREE" : `₹${deliveryFee}`}</strong></div>
+            <div style="display:flex;justify-content:space-between;font-size:17px;border-top:1px solid var(--border);padding-top:8px;margin-top:4px;"><strong>Total</strong><strong>₹${total}</strong></div>
+          </div>
+
+          <button type="button" class="btn btn-obsidian btn-full" id="goCheckoutBtn">${escapeHtml(t("proceed"))} →</button>
+        `;
+
+        $("closeCartModal").onclick = () => $("cartModal").classList.remove("open");
+        $("cartNoteInput").oninput = (e) => { state.checkoutForm.note = e.target.value; };
+        $("cartModalContent").querySelectorAll("[data-cdec]").forEach((b) => {
+          b.onclick = () => {
+            const idx = Number(b.getAttribute("data-cdec"));
+            if (state.cart[idx].qty <= 1) state.cart.splice(idx, 1);
+            else state.cart[idx].qty--;
+            saveCart(); renderCartModal();
+          };
+        });
+        $("cartModalContent").querySelectorAll("[data-cinc]").forEach((b) => {
+          b.onclick = () => {
+            const idx = Number(b.getAttribute("data-cinc"));
+            state.cart[idx].qty = Math.min(99, state.cart[idx].qty + 1);
+            saveCart(); renderCartModal();
+          };
+        });
+        $("cartModalContent").querySelectorAll("[data-crem]").forEach((b) => {
+          b.onclick = () => {
+            state.cart.splice(Number(b.getAttribute("data-crem")), 1);
+            saveCart(); renderCartModal();
+          };
+        });
+        $("goCheckoutBtn").onclick = () => { state.cartStep = "checkout"; renderCartModal(); };
+        return;
+      }
+
+      // Checkout step
+      const isWa = state.checkoutForm.paymentMethod === "WHATSAPP_ONLINE";
+      $("cartModalContent").innerHTML = `
+        <button type="button" class="modal-close" id="closeCartModal">×</button>
+        <h2 style="font-size:20px;margin-bottom:12px;">Checkout • ${escapeHtml(store.storeName)}</h2>
+
+        ${!state.user ? `
+          <div class="card-sand" style="padding:14px;margin-bottom:14px;display:flex;flex-direction:column;gap:8px;">
+            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:14px;">Sign in to Create Your Order &amp; Customer ID</div>
+            <div style="font-size:12.5px;color:var(--ink-sub);line-height:1.45;">Sign in once with Google so your order goes directly to ${escapeHtml(store.storeName)} and your past orders stay saved whenever you return.</div>
+            <button type="button" class="btn btn-obsidian btn-full" id="checkoutGoogleBtn">Continue with Google</button>
+          </div>
+        ` : `
+          <div style="background:var(--ivory);border:1px solid var(--border);border-radius:12px;padding:9px 12px;margin-bottom:12px;font-size:12px;color:var(--ink-sub);">
+            Ordering as <strong style="color:var(--ink);">${escapeHtml(state.user.email || state.user.displayName || "Customer")}</strong>
+          </div>
+        `}
+
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">
+          <div class="field-group">
+            <label class="field-label">Full Name *</label>
+            <input id="ckName" class="input" value="${escapeHtml(state.checkoutForm.name)}" placeholder="Your full name" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Phone / WhatsApp Number (10 digits) *</label>
+            <input id="ckPhone" class="input" type="tel" value="${escapeHtml(state.checkoutForm.phone)}" placeholder="9876543210" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Full Delivery Address *</label>
+            <textarea id="ckAddr" class="input" rows="2" placeholder="House No., Street, Landmark, Pincode">${escapeHtml(state.checkoutForm.address)}</textarea>
+          </div>
+
+          <div class="field-label" style="margin-top:4px;">Choose Payment Option</div>
+
+          <div class="pay-option ${!isWa ? "selected-cod" : ""}" id="payOptCod">
+            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:13.5px;">${escapeHtml(t("cod"))}</div>
+            <div style="font-size:12px;color:var(--ink-sub);margin-top:2px;">Direct order to store app — no WhatsApp needed. Pay cash when your order arrives.</div>
+          </div>
+
+          <div class="pay-option ${isWa ? "selected-wa" : ""}" id="payOptWa">
+            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:13.5px;color:var(--whatsapp);">${escapeHtml(t("upiWa"))}</div>
+            <div style="font-size:12px;color:var(--ink-sub);margin-top:2px;">Saves order directly to store app AND opens WhatsApp chat with owner for UPI payment.</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-outline" id="ckBackBtn">Back</button>
+          <button type="button" class="btn ${isWa ? "btn-whatsapp" : "btn-obsidian"}" id="ckSubmitBtn" style="flex:1;" ${(!state.user || state.isBusy) ? "disabled" : ""}>
+            ${state.isBusy ? "Placing Order..." : (isWa ? `Order & Pay UPI on WhatsApp (₹${total})` : `${t("placeOrder")} (₹${total})`)}
+          </button>
+        </div>
+      `;
+
+      $("closeCartModal").onclick = () => $("cartModal").classList.remove("open");
+      if ($("checkoutGoogleBtn")) $("checkoutGoogleBtn").onclick = signInWithGoogleWeb;
+      $("ckName").oninput = (e) => { state.checkoutForm.name = e.target.value; };
+      $("ckPhone").oninput = (e) => { state.checkoutForm.phone = e.target.value.replace(/\D/g, "").slice(0, 15); e.target.value = state.checkoutForm.phone; };
+      $("ckAddr").oninput = (e) => { state.checkoutForm.address = e.target.value; };
+      $("payOptCod").onclick = () => { state.checkoutForm.paymentMethod = "COD"; renderCartModal(); };
+      $("payOptWa").onclick = () => { state.checkoutForm.paymentMethod = "WHATSAPP_ONLINE"; renderCartModal(); };
+      $("ckBackBtn").onclick = () => { state.cartStep = "cart"; renderCartModal(); };
+      $("ckSubmitBtn").onclick = submitOrderToFirestore;
+    }
+
+    function openLangModal() {
+      $("langModalContent").innerHTML = `
+        <button type="button" class="modal-close" id="closeLangModal">×</button>
+        <h2 style="font-size:20px;margin-bottom:6px;">Select App Language</h2>
+        <p style="margin:0 0 14px;font-size:12.5px;color:var(--ink-sub);">Only UI buttons and labels change language. Product details stay as entered by the store.</p>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          ${LANGUAGES.map((l) => {
+            const active = l.code === state.lang;
+            return `
+              <button type="button" data-lang="${l.code}" style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:16px;border:1px solid ${active ? "var(--obsidian)" : "var(--border)"};background:${active ? "var(--obsidian)" : "var(--ivory)"};color:${active ? "#fff" : "var(--ink)"};cursor:pointer;text-align:left;">
+                <div>
+                  <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14.5px;">${l.native}</div>
+                  <div style="font-size:12px;opacity:0.75;">${l.english}</div>
+                </div>
+                ${active ? "<span>✓</span>" : ""}
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
+      $("closeLangModal").onclick = () => $("langModal").classList.remove("open");
+      $("langModalContent").querySelectorAll("[data-lang]").forEach((b) => {
+        b.onclick = () => {
+          state.lang = b.getAttribute("data-lang");
+          localStorage.setItem("ob_lang", state.lang);
+          applyNavLanguage();
+          renderCurrentTab();
+          $("langModal").classList.remove("open");
+        };
+      });
+      $("langModal").classList.add("open");
+    }
+
+    function openPolicyModal() {
+      $("policyModalContent").innerHTML = `
+        <button type="button" class="modal-close" id="closePolicyModal">×</button>
+        <h2 style="font-size:20px;margin-bottom:12px;">Store &amp; Platform Policies</h2>
+        <div style="display:flex;flex-direction:column;gap:12px;font-size:13px;color:var(--ink-sub);line-height:1.5;">
+          <div><strong style="color:var(--ink);">1. Direct Local Ordering</strong><br/>Orders placed on this storefront go directly to the shop owner's Own Bazaar app with zero middlemen.</div>
+          <div><strong style="color:var(--ink);">2. Verification &amp; 4-Digit OTP Delivery</strong><br/>Cash on Delivery and WhatsApp UPI orders are verified by the shop owner before dispatch and completed via your 4-digit Delivery OTP.</div>
+          <div><strong style="color:var(--ink);">3. Privacy &amp; Customer Account</strong><br/>Your phone number and delivery address are shared strictly with this store and its assigned delivery partner to fulfill your orders.</div>
+          ${state.store?.storePolicy ? `<div><strong style="color:var(--ink);">4. ${escapeHtml(state.store.storeName)} Policy</strong><br/>${escapeHtml(state.store.storePolicy)}</div>` : ""}
+        </div>
+        <button type="button" class="btn btn-obsidian btn-full" id="okPolicyBtn" style="margin-top:16px;">I Understand</button>
+      `;
+      $("closePolicyModal").onclick = () => $("policyModal").classList.remove("open");
+      $("okPolicyBtn").onclick = () => $("policyModal").classList.remove("open");
+      $("policyModal").classList.add("open");
+    }
+
+    // ==================== SINGLE-STORE BOOTSTRAP (STRICT ISOLATION) ====================
+    async function boot() {
+      applyNavLanguage();
+
+      try { await getRedirectResult(auth); } catch {}
+
+      onAuthStateChanged(auth, async (user) => {
+        state.user = user;
+        if (user) {
+          try { await ensureUserProfile(user); } catch {}
+          attachUserListeners(user);
+        } else {
+          state.profile = null;
+          state.orders = [];
+          if (state.unsubProfile) { state.unsubProfile(); state.unsubProfile = null; }
+          if (state.unsubOrders) { state.unsubOrders(); state.unsubOrders = null; }
+        }
+        renderCurrentTab();
+        if ($("cartModal").classList.contains("open")) renderCartModal();
+      });
+
+      // Check global maintenance mode
+      try {
+        const cfgSnap = await getDoc(doc(db, "ownbazaar_config", "global_billing"));
+        if (cfgSnap.exists() && cfgSnap.data().maintenanceMode === true) {
+          $("appRoot").innerHTML = `
+            <div class="card center-card">
+              <div class="icon-circle-lg">🛠️</div>
+              <h2 style="font-size:20px;">Scheduled Maintenance</h2>
+              <p style="margin:0;font-size:13.5px;color:var(--ink-sub);">${escapeHtml(cfgSnap.data().maintenanceMessage || "Storefront is being updated right now. Please check back shortly.")}</p>
+            </div>
+          `;
+          return;
+        }
+      } catch {}
+
+      const slug = getSlugFromUrl();
+      state.slug = slug;
+
+      if (!slug) {
+        // Strict single-store isolation — NEVER show a directory of other stores!
+        $("appRoot").innerHTML = `
+          <div class="card center-card">
+            <div class="icon-circle-lg">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            </div>
+            <h2 style="font-size:21px;">Scan a Store QR or Link</h2>
+            <p style="margin:0;font-size:13.5px;color:var(--ink-sub);max-width:320px;line-height:1.5;">
+              Open a shop's direct link (for example <span class="mono">?s=shop-name</span>) or scan the QR poster at the store to browse products and place orders.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      try {
+        const slugSnap = await getDoc(doc(db, "ownbazaar_slugs", slug));
+        if (!slugSnap.exists()) {
+          $("appRoot").innerHTML = `
+            <div class="card center-card">
+              <h2 style="font-size:20px;">Store Not Found</h2>
+              <p style="margin:0;font-size:13.5px;color:var(--ink-sub);">No store was found for <span class="mono">@${escapeHtml(slug)}</span>. Please check the link or scan the store's QR code again.</p>
+            </div>
+          `;
+          return;
+        }
+
+        const storeId = slugSnap.data().storeId;
+        const storeSnap = await getDoc(doc(db, "ownbazaar_stores", storeId));
+        if (!storeSnap.exists()) {
+          $("appRoot").innerHTML = `
+            <div class="card center-card">
+              <h2 style="font-size:20px;">Store Unavailable</h2>
+              <p style="margin:0;font-size:13.5px;color:var(--ink-sub);">This store is no longer available.</p>
+            </div>
+          `;
+          return;
+        }
+
+        const store = { id: storeSnap.id, ...storeSnap.data() };
+        if (!store.active || store.suspended) {
+          $("headerStoreName").innerHTML = `${escapeHtml(store.storeName || "Store")}<span>.</span>`;
+          $("appRoot").innerHTML = `
+            <div class="card center-card">
+              <h2 style="font-size:20px;">${escapeHtml(store.storeName || "Store")} is Currently Closed</h2>
+              <p style="margin:0;font-size:13.5px;color:var(--ink-sub);">This shop is temporarily offline. Please check back later.</p>
+            </div>
+          `;
+          return;
+        }
+
+        state.store = store;
+        document.title = `${store.storeName} — Online Store`;
+        $("headerStoreName").innerHTML = `${escapeHtml(store.storeName)}<span>.</span>`;
+        $("cartBtn").classList.remove("hidden");
+        $("bottomNavWrap").classList.remove("hidden");
+
+        try {
+          const localWish = JSON.parse(localStorage.getItem("ob_wish_" + store.id) || "[]");
+          if (Array.isArray(localWish) && state.wishlistIds.length === 0) state.wishlistIds = localWish;
+        } catch {}
+        loadCart();
+
+        const prodQ = query(
+          collection(db, "ownbazaar_products"),
+          where("storeId", "==", store.id),
+          where("inStock", "==", true)
+        );
+        const prodSnap = await getDocs(prodQ);
+        state.products = prodSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+
+        if (state.user) attachUserListeners(state.user);
+        renderCurrentTab();
+      } catch (e) {
+        $("appRoot").innerHTML = `
+          <div class="card center-card">
+            <h2 style="font-size:20px;">Could Not Load Store</h2>
+            <p style="margin:0;font-size:13.5px;color:var(--ink-sub);">${escapeHtml(e?.message || "Please check your internet connection and refresh.")}</p>
+          </div>
+        `;
+      }
+    }
+
+    // Global Event Wiring
+    $("langBtn").onclick = openLangModal;
+    $("cartBtn").onclick = openCartModal;
+    document.querySelectorAll(".nav-tab").forEach((b) => {
+      b.onclick = () => setActiveTab(b.getAttribute("data-tab"));
+    });
+    ["productModal", "cartModal", "langModal", "policyModal"].forEach((id) => {
+      $(id).addEventListener("click", (e) => {
+        if (e.target === $(id)) $(id).classList.remove("open");
+      });
+    });
+
+    boot();
+  </script>
+</body>
+</html>
