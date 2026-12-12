@@ -809,6 +809,347 @@
       color: var(--white);
     }
 
+    /* Full-Screen Editorial Product Detail Overlay (Matches Reference Curved-Notch UI) */
+    .pd-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: rgba(20, 20, 20, 0.45);
+      display: none;
+      justify-content: center;
+      align-items: stretch;
+    }
+    .pd-overlay.open { display: flex; }
+
+    .pd-page {
+      width: 100%;
+      max-width: 520px;
+      height: 100%;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      animation: popUp 0.18s ease;
+    }
+
+    .pd-scroll {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: #FFFFFF;
+    }
+
+    .pd-hero {
+      position: relative;
+      background: linear-gradient(180deg, #E7F9F0 0%, #C8EEDB 100%);
+      padding-top: max(14px, env(safe-area-inset-top, 14px));
+      overflow: hidden;
+    }
+
+    .pd-dots {
+      position: absolute;
+      top: 90px;
+      right: 12px;
+      width: 46%;
+      height: 240px;
+      background-image: radial-gradient(rgba(12, 68, 44, 0.14) 2px, transparent 2px);
+      background-size: 16px 16px;
+      pointer-events: none;
+    }
+
+    .pd-topbar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 20px 10px;
+    }
+
+    .pd-icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 1px solid rgba(216, 227, 221, 0.8);
+      background: #FFFFFF;
+      color: #141414;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(12, 68, 44, 0.08);
+    }
+
+    .pd-header-text {
+      position: relative;
+      z-index: 2;
+      padding: 2px 22px 12px;
+    }
+
+    .pd-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 27px;
+      font-weight: 800;
+      color: #141414;
+      margin: 0 0 3px;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .pd-sub {
+      font-size: 14px;
+      color: #586A60;
+      font-weight: 500;
+    }
+
+    .pd-stage {
+      position: relative;
+      z-index: 2;
+      margin: 4px 24px 16px;
+      height: 236px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.58);
+      box-shadow: 0 12px 28px rgba(12, 68, 44, 0.11);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pd-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pd-photo-count {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(20, 20, 20, 0.72);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Signature Curved Inverted-Notch White Sheet */
+    .pd-notch-wrap {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 78px;
+      margin-bottom: -1px;
+    }
+
+    .pd-notch-svg {
+      display: block;
+      width: 100%;
+      height: 78px;
+    }
+
+    .pd-price-tab {
+      position: absolute;
+      top: 14px;
+      left: 22px;
+      max-width: 38%;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .pd-price-label {
+      font-size: 12.5px;
+      color: #6B7570;
+      font-weight: 500;
+    }
+
+    .pd-price-val {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 23px;
+      font-weight: 800;
+      color: #0C442C;
+      line-height: 1.15;
+    }
+
+    .pd-price-mrp {
+      font-size: 12px;
+      color: #88928D;
+      text-decoration: line-through;
+    }
+
+    .pd-body {
+      background: #FFFFFF;
+      padding: 16px 22px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .pd-sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .pd-sec-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: #141414;
+      margin: 0;
+    }
+
+    .pd-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #5C6560;
+    }
+
+    .pd-thumbs {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .pd-thumbs::-webkit-scrollbar { display: none; }
+
+    .pd-thumb-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .pd-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      padding: 3px;
+      background: #EEF6F2;
+      border: 1.4px solid #D8E3DD;
+      overflow: hidden;
+      transition: border-color 0.14s ease, transform 0.12s ease;
+    }
+
+    .pd-thumb.selected {
+      border: 2.2px solid #0C442C;
+    }
+
+    .pd-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .pd-thumb-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #606B65;
+      max-width: 68px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pd-thumb-label.selected {
+      color: #0C442C;
+      font-weight: 800;
+    }
+
+    .pd-sizes {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 10px;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .pd-sizes::-webkit-scrollbar { display: none; }
+
+    .pd-size-btn {
+      min-width: 48px;
+      height: 46px;
+      padding: 0 13px;
+      border-radius: 12px;
+      border: 1.2px solid #D8E3DD;
+      background: #FFFFFF;
+      color: #141414;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .pd-size-btn.selected {
+      background: #0C442C;
+      border-color: #0C442C;
+      color: #FFFFFF;
+    }
+
+    .pd-sticky-bar {
+      background: #FFFFFF;
+      border-top: 1px solid #ECEAE3;
+      padding: 12px 20px calc(14px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 -6px 20px rgba(20, 20, 20, 0.05);
+    }
+
+    .pd-wish-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      border: 1.3px solid #D8E3DD;
+      background: #FFFFFF;
+      color: #141414;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(20, 20, 20, 0.05);
+    }
+
+    .pd-wish-btn.saved {
+      color: #BA1A1A;
+      border-color: #F4C7C3;
+    }
+
+    .pd-add-btn {
+      flex: 1;
+      height: 54px;
+      border-radius: 999px;
+      border: none;
+      background: #0C442C;
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(12, 68, 44, 0.24);
+    }
+
+    .pd-add-btn:active { transform: scale(0.985); }
+
     .qty-stepper {
       display: inline-flex;
       align-items: center;
@@ -973,9 +1314,9 @@
     </nav>
   </div>
 
-  <!-- Product Detail Modal -->
-  <div id="productModal" class="modal-backdrop">
-    <div class="modal-sheet" id="productModalContent"></div>
+  <!-- Full-Screen Editorial Product Detail View -->
+  <div id="productModal" class="pd-overlay">
+    <div class="pd-page" id="productModalContent"></div>
   </div>
 
   <!-- Cart & Checkout Modal -->
@@ -1105,6 +1446,21 @@
       if (!s) return "";
       if (s.startsWith("data:image/") || s.startsWith("http://") || s.startsWith("https://")) return s;
       return "data:image/jpeg;base64," + s;
+    }
+
+    function getProductImages(product) {
+      const list = [];
+      if (Array.isArray(product?.galleryImages)) {
+        product.galleryImages.forEach((raw) => {
+          const src = toImageSrc(raw);
+          if (src) list.push(src);
+        });
+      }
+      if (list.length === 0 && product?.imageBase64) {
+        const src = toImageSrc(product.imageBase64);
+        if (src) list.push(src);
+      }
+      return list;
     }
 
     function formatWaPhone(phone) {
@@ -1483,7 +1839,8 @@
     }
 
     function productCardHtml(p) {
-      const imgSrc = toImageSrc(p.imageBase64);
+      const imgs = getProductImages(p);
+      const imgSrc = imgs[0] || "";
       const price = Number(p.priceInr) || 0;
       const mrp = Number(p.mrpInr) || price;
       const off = mrp > price ? Math.round(((mrp - price) * 100) / mrp) : 0;
@@ -1495,6 +1852,7 @@
               ? `<img src="${imgSrc}" alt="${escapeHtml(p.name)}" loading="lazy" />`
               : `<div class="media-placeholder"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>`}
             ${off > 0 ? `<span class="off-badge">-${off}%</span>` : ""}
+            ${imgs.length > 1 ? `<span style="position:absolute;bottom:8px;right:8px;padding:2px 7px;border-radius:999px;background:rgba(20,20,20,0.72);color:#fff;font-size:10px;font-weight:700;">${imgs.length} photos</span>` : ""}
             <button type="button" class="heart-btn ${saved ? "saved" : ""}" data-wish="${escapeHtml(p.id)}" aria-label="Wishlist">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="${saved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
             </button>
@@ -1924,66 +2282,165 @@
     // ==================== MODALS ====================
     function openProductModal(product) {
       let qty = 1;
-      let selectedSize = Array.isArray(product.sizes) && product.sizes.length ? product.sizes[0] : "";
-      let selectedColor = Array.isArray(product.colors) && product.colors.length ? product.colors[0] : "";
+      let activePhotoIdx = 0;
+      const images = getProductImages(product);
+      const colors = Array.isArray(product.colors) ? product.colors.filter(Boolean) : [];
+      const sizes = Array.isArray(product.sizes) ? product.sizes.filter(Boolean) : [];
+      let selectedSize = sizes.length ? sizes[0] : "";
+      let selectedColor = colors.length ? colors[0] : "";
 
       const render = () => {
-        const imgSrc = toImageSrc(product.imageBase64);
+        const heroSrc = images[activePhotoIdx] || images[0] || "";
         const price = Number(product.priceInr) || 0;
         const mrp = Number(product.mrpInr) || price;
         const off = mrp > price ? Math.round(((mrp - price) * 100) / mrp) : 0;
+        const saved = state.wishlistIds.includes(product.id);
+        const soldCount = Number(product.soldCount) || 0;
 
         $("productModalContent").innerHTML = `
-          <button type="button" class="modal-close" id="closeProdModal">×</button>
-          <div style="border-radius:18px;overflow:hidden;background:var(--ivory);margin-bottom:14px;max-height:250px;">
-            ${imgSrc
-              ? `<img src="${imgSrc}" alt="${escapeHtml(product.name)}" style="width:100%;height:230px;object-fit:cover;display:block;" />`
-              : `<div style="height:170px;display:flex;align-items:center;justify-content:center;color:var(--ink-muted);">No Image</div>`}
-          </div>
-          <div style="font-size:12px;color:var(--ink-sub);font-weight:600;">${escapeHtml(product.category || "Featured")} • ${escapeHtml(product.unitLabel || "1 Unit")}</div>
-          <h2 style="font-size:21px;margin:4px 0 6px;">${escapeHtml(product.name)}</h2>
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
-            <span class="price-now" style="font-size:23px;">₹${price}</span>
-            ${mrp > price ? `<span class="price-mrp" style="font-size:14px;">₹${mrp}</span>` : ""}
-            ${off > 0 ? `<span class="pill-badge">${off}% OFF</span>` : ""}
-          </div>
-          ${product.description ? `<p style="font-size:13px;color:var(--ink-sub);line-height:1.5;margin:0 0 14px;">${escapeHtml(product.description)}</p>` : ""}
+          <div class="pd-scroll">
+            <div class="pd-hero">
+              <div class="pd-dots"></div>
+              <div class="pd-topbar">
+                <button type="button" class="pd-icon-btn" id="closeProdModal" aria-label="Back">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <button type="button" class="pd-icon-btn" id="shareProdBtn" aria-label="Share">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+                </button>
+              </div>
 
-          ${Array.isArray(product.colors) && product.colors.length ? `
-            <div style="margin-bottom:14px;">
-              <div class="field-label">Color: ${escapeHtml(selectedColor)}</div>
-              <div class="variant-group">
-                ${product.colors.map((cl) => `<button type="button" class="variant-chip ${cl === selectedColor ? "selected" : ""}" data-color="${escapeHtml(cl)}">${escapeHtml(cl)}</button>`).join("")}
+              <div class="pd-header-text">
+                <h1 class="pd-title">${escapeHtml(product.name)}</h1>
+                <div class="pd-sub">${escapeHtml([product.category, product.unitLabel].filter(Boolean).join(" • ") || "Featured")}</div>
+              </div>
+
+              <div class="pd-stage">
+                ${heroSrc
+                  ? `<img src="${heroSrc}" alt="${escapeHtml(product.name)}" />`
+                  : `<div style="color:#6E7D75;font-size:13px;font-weight:600;">No Product Photo</div>`}
+                ${images.length > 1 ? `<span class="pd-photo-count">${activePhotoIdx + 1} / ${images.length}</span>` : ""}
+              </div>
+
+              <!-- Signature Curved Inverted-Notch Price Tab -->
+              <div class="pd-notch-wrap">
+                <svg class="pd-notch-svg" viewBox="0 0 400 78" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M0,28 Q0,0 28,0 L122,0 Q150,0 150,28 L150,48 Q150,74 176,74 L372,74 Q400,74 400,78 L400,78 L0,78 Z" fill="#FFFFFF"/>
+                </svg>
+                <div class="pd-price-tab">
+                  <span class="pd-price-label">Price</span>
+                  <span class="pd-price-val">₹${price}</span>
+                  ${mrp > price ? `<span class="pd-price-mrp">₹${mrp}</span>` : ""}
+                </div>
               </div>
             </div>
-          ` : ""}
 
-          ${Array.isArray(product.sizes) && product.sizes.length ? `
-            <div style="margin-bottom:14px;">
-              <div class="field-label">Size: ${escapeHtml(selectedSize)}</div>
-              <div class="variant-group">
-                ${product.sizes.map((sz) => `<button type="button" class="variant-chip ${sz === selectedSize ? "selected" : ""}" data-size="${escapeHtml(sz)}">${escapeHtml(sz)}</button>`).join("")}
+            <div class="pd-body">
+              <div>
+                <div class="pd-sec-head">
+                  <h2 class="pd-sec-title">Description</h2>
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    ${off > 0 ? `<span style="padding:3px 9px;border-radius:999px;background:#E3F2EA;color:#0C442C;font-size:11px;font-weight:800;">${off}% OFF</span>` : ""}
+                    <span style="display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#1A6B42;">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-1 14.41-3.71-3.7 1.42-1.42L11 13.59l4.29-4.3 1.42 1.42z"/></svg>
+                      ${soldCount > 0 ? `${soldCount} sold` : "In Stock"}
+                    </span>
+                  </div>
+                </div>
+                <p class="pd-desc">${escapeHtml(product.description || `Fresh quality stock from ${state.store?.storeName || "this store"}.`)}</p>
+              </div>
+
+              ${(images.length > 1 || colors.length > 0) ? `
+                <div>
+                  <div class="pd-sec-head">
+                    <h2 class="pd-sec-title">${colors.length ? "Select Color" : "Select View"}</h2>
+                    ${selectedColor ? `<span style="font-size:12.5px;font-weight:800;color:#0C442C;">${escapeHtml(selectedColor)}</span>` : ""}
+                  </div>
+                  ${images.length > 0 ? `
+                    <div class="pd-thumbs">
+                      ${images.map((src, idx) => {
+                        const lbl = colors[idx] || "";
+                        const active = idx === activePhotoIdx;
+                        return `
+                          <div class="pd-thumb-item" data-photo-idx="${idx}">
+                            <div class="pd-thumb ${active ? "selected" : ""}">
+                              <img src="${src}" alt="${escapeHtml(lbl || `Photo ${idx + 1}`)}" />
+                            </div>
+                            ${lbl ? `<span class="pd-thumb-label ${active ? "selected" : ""}">${escapeHtml(lbl)}</span>` : ""}
+                          </div>
+                        `;
+                      }).join("")}
+                    </div>
+                  ` : ""}
+                  ${colors.length > images.length ? `
+                    <div class="variant-group" style="margin-top:10px;">
+                      ${colors.map((cl) => `<button type="button" class="pd-size-btn ${cl === selectedColor ? "selected" : ""}" style="height:38px;font-size:12.5px;" data-color="${escapeHtml(cl)}">${escapeHtml(cl)}</button>`).join("")}
+                    </div>
+                  ` : ""}
+                </div>
+              ` : ""}
+
+              <div>
+                <div class="pd-sec-head">
+                  <h2 class="pd-sec-title">${sizes.length ? "Select Size" : "Quantity"}</h2>
+                  <div class="qty-stepper" style="background:#EEF6F2;border-color:#D8E3DD;padding:3px 8px;">
+                    <button type="button" class="qty-btn" id="pQtyDec" style="color:#0C442C;">−</button>
+                    <strong style="min-width:18px;text-align:center;font-size:13.5px;">${qty}</strong>
+                    <button type="button" class="qty-btn" id="pQtyInc" style="color:#0C442C;">+</button>
+                  </div>
+                </div>
+                ${sizes.length ? `
+                  <div class="pd-sizes">
+                    ${sizes.map((sz) => `<button type="button" class="pd-size-btn ${sz === selectedSize ? "selected" : ""}" data-size="${escapeHtml(sz)}">${escapeHtml(sz)}</button>`).join("")}
+                  </div>
+                ` : ""}
               </div>
             </div>
-          ` : ""}
+          </div>
 
-          <div style="display:flex;align-items:center;gap:10px;margin-top:16px;">
-            <div class="qty-stepper">
-              <button type="button" class="qty-btn" id="pQtyDec">−</button>
-              <strong style="min-width:20px;text-align:center;">${qty}</strong>
-              <button type="button" class="qty-btn" id="pQtyInc">+</button>
-            </div>
-            <button type="button" class="btn btn-obsidian" id="pAddBtn" style="flex:1;">
-              ${escapeHtml(t("addToCart"))} • ₹${price * qty}
+          <div class="pd-sticky-bar">
+            <button type="button" class="pd-wish-btn ${saved ? "saved" : ""}" id="pWishBtn" aria-label="Wishlist">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="${saved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <button type="button" class="pd-add-btn" id="pAddBtn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              <span>${escapeHtml(t("addToCart"))}${qty > 1 ? ` • ₹${price * qty}` : ""}</span>
             </button>
           </div>
         `;
 
         $("closeProdModal").onclick = () => $("productModal").classList.remove("open");
+        $("shareProdBtn").onclick = async () => {
+          const shareText = `${product.name} — ₹${price} at ${state.store?.storeName || "Own Bazaar"}\n${window.location.href}`;
+          if (navigator.share) {
+            try { await navigator.share({ title: product.name, text: shareText, url: window.location.href }); return; } catch {}
+          }
+          try { await navigator.clipboard.writeText(shareText); showToast("Product link copied!"); } catch { showToast("Share link ready"); }
+        };
         $("pQtyDec").onclick = () => { if (qty > 1) { qty--; render(); } };
         $("pQtyInc").onclick = () => { if (qty < 99) { qty++; render(); } };
-        $("productModalContent").querySelectorAll("[data-size]").forEach((b) => { b.onclick = () => { selectedSize = b.getAttribute("data-size"); render(); }; });
-        $("productModalContent").querySelectorAll("[data-color]").forEach((b) => { b.onclick = () => { selectedColor = b.getAttribute("data-color"); render(); }; });
+        $("pWishBtn").onclick = () => {
+          toggleWishlist(product.id);
+          render();
+        };
+        $("productModalContent").querySelectorAll("[data-photo-idx]").forEach((el) => {
+          el.onclick = () => {
+            activePhotoIdx = Number(el.getAttribute("data-photo-idx")) || 0;
+            if (colors[activePhotoIdx]) selectedColor = colors[activePhotoIdx];
+            render();
+          };
+        });
+        $("productModalContent").querySelectorAll("[data-size]").forEach((b) => {
+          b.onclick = () => { selectedSize = b.getAttribute("data-size"); render(); };
+        });
+        $("productModalContent").querySelectorAll("[data-color]").forEach((b) => {
+          b.onclick = () => {
+            selectedColor = b.getAttribute("data-color");
+            const idx = colors.indexOf(selectedColor);
+            if (idx >= 0 && idx < images.length) activePhotoIdx = idx;
+            render();
+          };
+        });
         $("pAddBtn").onclick = () => {
           addToCart(product, qty, selectedSize, selectedColor);
           $("productModal").classList.remove("open");
